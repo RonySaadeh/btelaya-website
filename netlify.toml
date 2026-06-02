@@ -1,0 +1,8 @@
+[build]
+  command = "next build"
+  publish = ".next"
+
+# Netlify's Next.js runtime is auto-installed, but pinning it here
+# makes the build explicit and reproducible.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

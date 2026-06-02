@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: #FAF8F3;
+  --color-sand: #E8DCC8;
+  --color-tan: #C4A882;
+  --color-wine: #6B2037;
+  --color-wine-dark: #4A1528;
+  --color-wine-light: #8B3550;
+  --color-charcoal: #1A1A1A;
+  --color-charcoal-light: #2C2C2E;
+  --color-stone: #7A7065;
+  --color-forest: #3A4E38;
+  --color-border: #E0D5C5;
+
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #FAF8F3;
+  --foreground: #1A1A1A;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #6B2037;
+  color: #FAF8F3;
+}
+
+/* Luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4A882;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6B2037;
+}
+
+/* ─── Cinematic Animations ─── */
+
+/* Infinite horizontal ticker */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Vertical text reveal clip (for RevealText component)  */
+@keyframes textRevealUp {
+  from { transform: translateY(105%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Horizontal line expand */
+@keyframes expandX {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Slow cinematic zoom — hero background */
+@keyframes kenBurns {
+  0%   { transform: scale(1.0) translate(0%, 0%); }
+  25%  { transform: scale(1.06) translate(-0.5%, -0.3%); }
+  50%  { transform: scale(1.1) translate(0.3%, -0.5%); }
+  75%  { transform: scale(1.06) translate(0.5%, 0.2%); }
+  100% { transform: scale(1.0) translate(0%, 0%); }
+}
+
+/* Organic mist drift — layer 1 (slow, leftward) */
+@keyframes mistDrift1 {
+  0%, 100% { transform: translate(0%, 0%) scaleX(1);   opacity: 0.55; }
+  33%       { transform: translate(2.5%, -1%) scaleX(1.08); opacity: 0.7; }
+  66%       { transform: translate(-1.5%, 0.5%) scaleX(0.96); opacity: 0.45; }
+}
+
+/* Organic mist drift — layer 2 (medium, rightward) */
+@keyframes mistDrift2 {
+  0%, 100% { transform: translate(0%, 0%);       opacity: 0.4; }
+  40%       { transform: translate(-3.5%, -1.5%); opacity: 0.6; }
+  80%       { transform: translate(2%, 1%);        opacity: 0.3; }
+}
+
+/* Organic mist drift — layer 3 (wide, slow) */
+@keyframes mistDrift3 {
+  0%, 100% { transform: translate(0%, 0%) scaleX(1);    opacity: 0.35; }
+  50%       { transform: translate(4%, -0.8%) scaleX(1.12); opacity: 0.55; }
+}
+
+/* Utility classes */
+.animate-ken-burns {
+  animation: kenBurns 30s ease-in-out infinite;
+}
+
+.animate-mist-1 {
+  animation: mistDrift1 22s ease-in-out infinite;
+}
+
+.animate-mist-2 {
+  animation: mistDrift2 28s ease-in-out infinite;
+  animation-delay: -10s;
+}
+
+.animate-mist-3 {
+  animation: mistDrift3 36s ease-in-out infinite;
+  animation-delay: -18s;
+}
+
+/* Smooth section reveal */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Custom Luxe Cursor ─── */
+
+/* When custom cursor is mounted, hide native cursor on desktop */
+.cursor-luxe-active,
+.cursor-luxe-active * {
+  cursor: none !important;
+}
+
+/* Allow text selection feedback to remain visible */
+.cursor-luxe-active input,
+.cursor-luxe-active textarea {
+  cursor: text !important;
+}
+
+/* ─── Reduced motion ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-mist-1,
+  .animate-mist-2,
+  .animate-mist-3 {
+    animation: none !important;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
